@@ -1,13 +1,12 @@
-import { useVendors } from "../hooks/useVendors.js";
-import VendorCard from "../components/VendorCard.jsx";
-import { Loading, ErrorMessage } from "../components/Status.jsx";
+import { useVendors } from '../hooks/useVendors.js'
+import VendorCard from '../components/VendorCard.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function HomePage() {
-  const { vendors, loading, error, reload } = useVendors();
+  const { vendors, loading, error, reload } = useVendors()
 
-  console.log({ loading, error, vendors });
-  if (loading) return <Loading />;
-  if (error) return <ErrorMessage message={error} onRetry={reload} />;
+  if (loading) return <Loading />
+  if (error) return <ErrorMessage message={error} onRetry={reload} />
 
   return (
     <section>
@@ -18,7 +17,7 @@ function HomePage() {
         ))}
       </div>
     </section>
-  );
+  )
 }
 
-export default HomePage;
+export default HomePage
