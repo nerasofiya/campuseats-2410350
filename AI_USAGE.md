@@ -45,3 +45,14 @@ Changed: Standardized every component and page (main.jsx, App.jsx, Layout.jsx, H
 Rejected: The AI suggested mixing imports between "react-router" and "react-router-dom"
 
 One thing the AI got wrong and how I fixed it: The AI initially suggested switching imports back to "react-router", which caused component-level crashes like useLocation() in Header.jsx and useNavigate() in CartPage.jsx. I fixed it by editing every file in the project to just use "react-router-dom".
+
+## Week 6 - Tool(s): Google Gemini
+
+What I Asked For
+I asked for help finding why the menu search feature was not returning results by checking `src/services/vendors.js` and `src/pages/VendorPage.jsx`.
+
+What I Kept or Changed
+I kept `subscribeToMenuSearch` in `src/services/vendors.js` using `where("keywords", "array-contains", word)` to match menu keywords, and kept `VendorPage.jsx` connected to it with the `[id, searchTerm]` `useEffect` and `searchMenu ?? menu` fallback so the full menu still shows when nothing is searched.
+
+One Thing the AI Got Wrong and How I Fixed It
+When suggesting changes for the menu search flow, the AI initially proposed adding an extra helper function instead of keeping the query simple inside `subscribeToMenuSearch`. I fixed this by sticking with `subscribeToMenuSearch` in `src/services/vendors.js` so the search stayed clean and matched the instructions in the lab sheets.
