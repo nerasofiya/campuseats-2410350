@@ -1,34 +1,72 @@
-import { Link, useParams } from 'react-router'
-import { useVendors } from '../hooks/useVendors.js'
-import MenuList from '../components/MenuList.jsx'
-import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router";
+import { useVendor } from "../hooks/useVendor.js";
+import { subscribeToMenuSearch } from "../services/vendors.js";
+import MenuSearch from "../components/MenuSearch.jsx";
+import MenuList from "../components/MenuList.jsx";
+import { Loading, ErrorMessage } from "../components/Status.jsx";
 
-// The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
-  const { id } = useParams()
-  const { vendors, loading, error, reload } = useVendors()
+  const { id } = useParams();
+  const [searchParams] = useSearchParams();
+  const searchTerm = searchParams.get("q") || "";
 
-  if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
+  const { vendor, menu, loading, error } = useVendor(id);
+  const [searchMenu, setSearchMenu] = useState(null);
+  const [searchError, setSearchError] = useState("");
 
-  const vendor = vendors.find((v) => v.id === id)
-  if (!vendor) {
+  useEffect(() => {
+    if (!id) return;
+    setSearchError("");
+
+    const unsubscribe = subscribeToMenuSearch(
+      id,
+      searchTerm,
+      (results) => setSearchMenu(results),
+      (err) => setSearchError(err.message),
+    );
+
+    return () => unsubscribe();
+  }, [id, searchTerm]);
+
+  if (loading) return <Loading />;
+  if (error)
     return (
-      <section>
-        <h2 className="section-title">Vendor not found</h2>
-        <p className="muted">There is no vendor called “{id}”. <Link to="/">Back to vendors</Link></p>
-      </section>
-    )
-  }
+      <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+    );
+  if (!vendor)
+    return (
+      <p>
+        Vendor not found. <Link to="/">Back to vendors</Link>
+      </p>
+    );
+
+  const activeMenu = searchMenu ?? menu;
+
+  // Each cart line must know its vendor, so orders can be split per vendor.
+  const items = activeMenu.map((item) => ({
+    ...item,
+    vendorName: vendor.name,
+  }));
 
   return (
     <section>
-      <p><Link to="/">← All vendors</Link></p>
+      <p>
+        <Link to="/">← All vendors</Link>
+      </p>
       <h2 className="section-title">{vendor.name}</h2>
-      <p className="muted">{vendor.location} · {vendor.openHours}</p>
-      <MenuList items={vendor.menu} />
+      <p className="muted">
+        {vendor.location} · {vendor.openHours}
+      </p>
+      <MenuSearch />
+      {searchError && (
+        <p className="field-error" role="alert">
+          {searchError}
+        </p>
+      )}
+      <MenuList items={items} />
     </section>
-  )
+  );
 }
 
-export default VendorPage
+export default VendorPage;
