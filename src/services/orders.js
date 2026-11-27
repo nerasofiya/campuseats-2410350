@@ -7,7 +7,6 @@ import {
   serverTimestamp,
   writeBatch,
   updateDoc,
-  deleteDoc,
 } from "firebase/firestore";
 import { db } from "../firebase.js";
 
@@ -16,7 +15,7 @@ export function changePickupTime(orderId, pickupTime) {
 }
 
 export function cancelOrder(orderId) {
-  return deleteDoc(doc(db, "orders", orderId));
+  return updateDoc(doc(db, "orders", orderId), { status: "Cancelled" });
 }
 
 // One order per vendor in the cart, all in a single batch.
@@ -57,7 +56,9 @@ export function subscribeToMyOrders(uid, onData, onError) {
   return onSnapshot(
     q,
     (snapshot) => {
-      const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const orders = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .filter((order) => order.status !== "Cancelled");
       // newest first; sorted here because where() + orderBy() on another field needs an index
       orders.sort(
         (a, b) =>
