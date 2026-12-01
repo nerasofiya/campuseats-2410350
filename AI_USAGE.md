@@ -46,7 +46,7 @@ Rejected: The AI suggested mixing imports between "react-router" and "react-rout
 
 One thing the AI got wrong and how I fixed it: The AI initially suggested switching imports back to "react-router", which caused component-level crashes like useLocation() in Header.jsx and useNavigate() in CartPage.jsx. I fixed it by editing every file in the project to just use "react-router-dom".
 
-## Week 6 - Tool(s): Google Gemini
+## Lab 6 - Tool(s): Google Gemini
 
 What I Asked For
 I asked for help finding why the menu search feature was not returning results by checking `src/services/vendors.js` and `src/pages/VendorPage.jsx`.
@@ -56,3 +56,16 @@ I kept `subscribeToMenuSearch` in `src/services/vendors.js` using `where("keywor
 
 One Thing the AI Got Wrong and How I Fixed It
 When suggesting changes for the menu search flow, the AI initially proposed adding an extra helper function instead of keeping the query simple inside `subscribeToMenuSearch`. I fixed this by sticking with `subscribeToMenuSearch` in `src/services/vendors.js` so the search stayed clean and matched the instructions in the lab sheets.
+
+## Lab 7 - Tool(s): Google Gemini
+What I asked:
+1. How to ensure menu items display properly across the app by rendering `photoUrl` images in `MenuItemCard.jsx` (falling back to a letter thumbnail when missing).
+2. Fixing why incoming orders on the vendor dashboard were literally displaying `$ {i.name}` instead of the actual item names.
+
+What I kept or changed:
+1. Kept the conditional `photoUrl` rendering in `MenuItemCard.jsx` so it fits existing component styling and naming conventions.
+2. Fixed the line (`${i.name}`) in `VendorOrders.jsx`.
+
+One thing the AI got wrong and how I fixed it:
+1. -
+2. The AI initially assumed the broken order item text (`$ {i.name}`) on the vendor dashboard was inside `DashboardPage.jsx`; I checked and located it in the `VendorOrders.jsx` instead, located the newline splitting `$` from `{i.name}`, and fixed the template literal on one line.
