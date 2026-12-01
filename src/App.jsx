@@ -6,11 +6,15 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import VendorPage from "./pages/VendorPage.jsx";
 import CartPage from "./pages/CartPage.jsx";
+import RoleRoute from "./components/RoleRoute.jsx";
 import OrdersPage from "./pages/OrdersPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import AdminPage from "./pages/AdminPage.jsx";
 import SeedPage from "./pages/SeedPages.jsx";
+import BecomeVendorPage from "./pages/BecomeVendorPage.jsx";
 
 function App() {
   return (
@@ -30,7 +34,19 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
+              <Route element={<RoleRoute roles={["vendor"]} />}>
+                <Route path="dashboard" element={<DashboardPage />} />
+              </Route>
+              <Route element={<RoleRoute roles={["admin"]} />}>
+                <Route path="admin" element={<AdminPage />} />
+              </Route>
+              {import.meta.env.DEV && (
+                <Route element={<RoleRoute roles={["admin"]} />}>
+                  <Route path="seed" element={<SeedPage />} />
+                </Route>
+              )}
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

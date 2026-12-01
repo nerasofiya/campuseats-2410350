@@ -47,6 +47,7 @@ function VendorPage() {
   const items = activeMenu.map((item) => ({
     ...item,
     vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
   }));
 
   return (
