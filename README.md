@@ -18,3 +18,6 @@ If you are developing a production application, we recommend using TypeScript wi
 ## Credits
 Vendor 2 - 2416464 (Dahlia)
 Vendor 3 - 2415246 (Irdina)
+
+## Live URL
+https://campuseats-2410350.web.app
